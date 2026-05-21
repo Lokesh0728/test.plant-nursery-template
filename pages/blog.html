@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprout & Co. | Botanical Gazette</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+     <style>
+        /* ==========================================================================
+           1. CORE THEME SYSTEM VARIABLE SETS
+           ========================================================================== */
+        :root, [data-bs-theme="light"] {
+            --primary-green: #1e4631;      /* Deepened for enterprise UI readability */
+            --accent-sage: #7ab57a;        
+            --dark-charcoal: #1a1f1c;
+            --light-cream: #f4f6f5;        /* Neutral tech background */
+            --card-bg: #ffffff;
+            --section-accent-bg: #eaeded; 
+            --muted-text: #606c65;
+            --table-border: #e2e8e5;
+        }
+
+        [data-bs-theme="dark"] {
+            --primary-green: #52b788;      /* Vibrant green for contrast over dark panels */
+            --accent-sage: #74c69d;
+            --dark-charcoal: #f0f4f2;
+            --light-cream: #0b0f0d;    
+            --card-bg: #131a16;        
+            --section-accent-bg: #1b2420; 
+            --muted-text: #8e9c94;     
+            --table-border: #222e27;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL STRUCTURES & TYPOGRAPHY
+           ========================================================================== */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-cream); 
+            color: var(--dark-charcoal); 
+            letter-spacing: -0.01em;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading { 
+            font-family: 'Montserrat', sans-serif; 
+            letter-spacing: -0.02em;
+        }
+
+        /* Smooth Transition Effects for Dark/Light structural shifts */
+        body, nav, footer, .card, .table, th, td, input, button, select {
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .navbar-brand { 
+            font-weight: 800; 
+            letter-spacing: -0.03em;
+            color: var(--primary-green) !important; 
+        }
+        
+        /* Dynamic Theme Component Adapters */
+        nav.bg-body { background-color: var(--card-bg) !important; }
+        .text-muted { color: var(--muted-text) !important; }
+        .text-success { color: var(--primary-green) !important; }
+        
+        .btn-success { 
+            background-color: var(--primary-green); 
+            border-color: var(--primary-green); 
+            font-weight: 600;
+        }
+        .btn-success:hover { 
+            background-color: var(--accent-sage); 
+            border-color: var(--accent-sage); 
+            color: #121814 !important;
+        }
+
+        /* ==========================================================================
+           3. CUSTOM INTERFACE COMPONENTS
+           ========================================================================== */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--primary-green);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+        }
+
+        .theme-switch-btn:hover {
+            background-color: rgba(25, 135, 84, 0.2);
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Inline SVG Icon Treatment */
+        .theme-switch-icon {
+            width: 14px;
+            height: 14px;
+            fill: #ffffff;
+        }
+
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        .dashboard-card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid var(--table-border) !important;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--light-cream);
+            border: 1px solid var(--table-border);
+            color: var(--dark-charcoal);
+            font-weight: 500;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--card-bg);
+            border-color: var(--primary-green);
+            color: var(--dark-charcoal);
+            box-shadow: 0 0 0 0.25rem rgba(82, 183, 136, 0.15);
+        }
+
+        /* Table Design Framework */
+        .table {
+            color: var(--dark-charcoal) !important;
+            border-color: var(--table-border) !important;
+            font-size: 0.9rem;
+        }
+        .table th {
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: var(--muted-text);
+        }
+
+        .footer-custom {
+            background-color: var(--card-bg);
+            border-color: var(--table-border) !important;
+        }
+
+        .hover-success:hover {
+            color: var(--primary-green) !important;
+        }
+        
+
+    .hover-grow { transition: transform 0.3s ease; }
+    .hover-grow:hover { transform: translateY(-5px); }
+
+         
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+                
+               <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+            </div>
+        </div>
+    </nav>
+<!-- HERO SECTION -->
+<header class="position-relative overflow-hidden text-white d-flex align-items-center" style="height: 500px; background-image: url('/assets/images/blog.jpg'); background-size: cover; background-position: center;">
+    <!-- Overlay for readability -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+    
+    <!-- Content -->
+    <div class="container position-relative z-1">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="display-3 fw-bold mb-3">Cultivate Your Sanctuary</h1>
+                <p class="lead mb-4">Expert advice to help your greenery thrive in any indoor space.</p>
+                <a href="care.html" class="btn btn-success btn-lg px-4 rounded-pill">Explore Care Guides</a>
+            </div>
+        </div>
+    </div>
+</header>
+    <!-- MAIN BLOG GRID INTERFACE -->
+    <main class="container my-5">
+        <div class="row align-items-center mb-5 g-4">
+            <div class="col-md-6">
+                <h1 class="fw-bold mb-0 display-5">The Botanical Gazette</h1>
+            </div>
+            <!-- Interactive Live Search input container -->
+            <div class="col-md-6">
+                <input type="text" id="blogSearch" class="form-control py-2.5 rounded-pill px-4" placeholder="Search care articles...">
+            </div>
+        </div>
+
+        <div class="row g-4" id="blogGrid">
+            <!-- Blog Card 1 -->
+            <div class="col-md-6 col-lg-4 blog-item">
+                <div class="card blog-card h-100 shadow-sm overflow-hidden border">
+                    <img src="/assets/images/water.png" class="card-img-top" style="height:200px; object-fit:cover;" alt="Watering soil plants texture">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success-subtle text-success mb-2 px-2.5 py-1.5 rounded">Watering Tips</span>
+                            <h3 class="h5 fw-bold blog-title">Signs of Overwatered Soil</h3>
+                            <p class="text-muted small">Learn how to decipher heavy water moisture properties before fungus gnats strike root layers.</p>
+                        </div>
+                        <a href="blog-detail.html" class="text-success fw-bold text-decoration-none small mt-auto pt-3">Read Article &rarr;</a>
+                    </div>
+                </div>
+            </div>
+             <div class="col-md-6 col-lg-4 blog-item">
+    <div class="card blog-card h-100 shadow-sm overflow-hidden border">
+        <img src="/assets/images/Pothos.jpg" class="card-img-top" style="height:200px; object-fit:cover;" alt="Watering soil plants texture">
+        <div class="card-body d-flex flex-column">
+            <div>
+                <span class="badge bg-success-subtle text-success mb-2 px-2.5 py-1.5 rounded">Soil Tips</span>
+                <h3 class="h5 fw-bold blog-title"> Remove Lower Leaves</h3>
+                <p class="text-muted small">Learn how to decipher heavy soil moisture properties before fungus gnats strike root layers.</p>
+            </div>
+            <a href="blog2.html" class="text-success fw-bold text-decoration-none small mt-auto pt-3">Read Article &rarr;</a>
+        </div>
+    </div>
+</div>
+             <div class="col-md-6 col-lg-4 blog-item">
+                <div class="card blog-card h-100 shadow-sm overflow-hidden border">
+                    <img src="/assets/images/seeds.jpg" class="card-img-top" style="height:200px; object-fit:cover;" alt="Watering soil plants texture">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success-subtle text-success mb-2 px-2.5 py-1.5 rounded">Seeds Tips</span>
+                            <h3 class="h5 fw-bold blog-title">Signs Of Starting seeds</h3>
+                            <p class="text-muted small">Learn how to decipher heavy Seeds moisture properties before fungus gnats strike root layers.</p>
+                        </div>
+                        <a href="blog3.html" class="text-success fw-bold text-decoration-none small mt-auto pt-3">Read Article &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+  <!-- ... existing blog grid code above ... -->
+    </main>
+
+    <!-- INTEGRATED SECTIONS -->
+        <section class="container mt-5">
+            <!-- 1. Popular Topics Section -->
+        <div class="mb-5">
+        <h5 class="fw-bold mb-4">Explore by Category</h5>
+        
+     
+
+         
+
+
+           <div class="row g-3">
+    <!-- Topic 1 -->
+    <div class="col-6 col-md-2">
+        <div class="card shadow-sm h-100 border-0 hover-grow">
+            <img src="/assets/images/indoor.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Indoor Plants">
+            <div class="card-body d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h6 class="fw-bold mb-1">Bird of Paradise plant</h6>
+                    <p class="text-success small fw-bold mb-2">Expert Guides</p>
+                </div>
+                <button class="btn btn-success btn-sm w-100">View Category</button>
+            </div>
+        </div>
+    </div>
+ <div class="col-6 col-md-2">
+        <div class="card shadow-sm h-100 border-0 hover-grow">
+            <img src="/assets/images/pancy.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Indoor Plants">
+            <div class="card-body d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h6 class="fw-bold mb-1">Pancy</h6>
+                    <p class="text-success small fw-bold mb-2">Expert Guides</p>
+                </div>
+                <button class="btn btn-success btn-sm w-100">View Category</button>
+            </div>
+        </div>
+    </div>
+    <!-- Topic 2 -->
+    <div class="col-6 col-md-2">
+        <div class="card shadow-sm h-100 border-0 hover-grow">
+            <img src="/assets/images/sunflower.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Propagation">
+            <div class="card-body d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h6 class="fw-bold mb-1">Sun Flower</h6>
+                    <p class="text-success small fw-bold mb-2">Growth Tips</p>
+                </div>
+                <button class="btn btn-success btn-sm w-100">View Category</button>
+            </div>
+        </div>
+    </div>
+    
+  <div class="col-6 col-md-2">
+        <div class="card shadow-sm h-100 border-0 hover-grow">
+            <img src="/assets/images/callalily.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Propagation">
+            <div class="card-body d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h6 class="fw-bold mb-1">Calla Lily</h6>
+                    <p class="text-success small fw-bold mb-2">Growth Tips</p>
+                </div>
+                <button class="btn btn-success btn-sm w-100">View Category</button>
+            </div>
+        </div>
+    </div>
+      <div class="col-6 col-md-2">
+        <div class="card shadow-sm h-100 border-0 hover-grow">
+            <img src="/assets/images/bluebell.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Propagation">
+            <div class="card-body d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h6 class="fw-bold mb-1">Blue Bell</h6>
+                    <p class="text-success small fw-bold mb-2">Growth Tips</p>
+                </div>
+                <button class="btn btn-success btn-sm w-100">View Category</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-2">
+        <div class="card shadow-sm h-100 border-0 hover-grow">
+            <img src="/assets/images/lavender.jpg" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Propagation">
+            <div class="card-body d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h6 class="fw-bold mb-1">lavender</h6>
+                    <p class="text-success small fw-bold mb-2">Growth Tips</p>
+                </div>
+                <button class="btn btn-success btn-sm w-100">View Category</button>
+            </div>
+        </div>
+    </div>
+    <!-- Repeat this block for your other categories -->
+</div>
+
+<!-- Add this to your style block for the hover effect -->
+  
+        </div>
+    </div>
+
+
+
+          
+
+            <!-- 3. Newsletter Section -->
+            <div class="py-5 my-5 bg-success-subtle rounded-4">
+                <div class="container text-center py-4">
+                    <h2 class="fw-bold text-success mb-3">Join the Botanical Collective</h2>
+                    <p class="text-muted mb-4">Get weekly plant care tips, nursery updates, and subscriber-only discounts.</p>
+                    <form class="row g-3 justify-content-center">
+                        <div class="col-md-5">
+                            <input type="email" class="form-control form-control-lg rounded-pill px-4" placeholder="Enter your email address">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    <!-- EXPANDED MODERN FOOTER -->
+    <footer class="bg-dark text-white-50 py-5 mt-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-start align-items-start">
+                
+                <!-- Column 1: Brand & About -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">
+                        Cultivating joy, green spaces, and premium acclimatized indoor plants since 2018. We bridge the gap between greenhouse-grade care and your modern living spaces.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">🌐</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📸</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">👥</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📌</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Navigation Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Explore</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-white">Home Base</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none hover-white">Our Story</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none hover-white">Browse Plants</a></li>
+                        <li><a href="care.html" class="text-white-50 text-decoration-none hover-white">Botanist Guides</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Customer Care Services -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Nursery Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none hover-white">Help Desk & Contact</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Shipping & Delivery Rates</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">30-Day Plant Guarantee</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Nursery FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Location, Hours & Medium Embedded Map -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Greenhouse</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane, Eco District</p>
+                    <p class="small text-white-50 mb-3">
+                        <span class="text-white">Mon - Sat:</span> 9:00 AM - 6:00 PM<br>
+                        <span class="text-white">Sunday:</span> 11:00 AM - 4:00 PM
+                    </p>
+                    
+                    <!-- MEDIUM RATIO BLOCK (4:3 Aspect Ratio) -->
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm border border-secondary" style="max-width: 280px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Border Dividers and Legalities -->
+            <hr class="border-secondary my-4">
+            
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-2 mb-sm-0">&copy; 2026 Sprout & Co. Nursery. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- DARK MODE CONTROLLER JAVASCRIPT -->
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

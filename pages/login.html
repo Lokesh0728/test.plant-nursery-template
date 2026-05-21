@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprout & Co. | Customer Portal Login</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-body-tertiary">
+
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Left Side: Branding / Aesthetic Panel (Hidden on mobile) -->
+            <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-between p-5 text-white position-relative" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1463936575829-25148e1db1b8?q=80&w=1000') center/cover no-repeat;">
+                <a class="text-white fs-3 fw-bold text-decoration-none font-serif" href="index.html">🌱 Sprout & Co.</a>
+                <div>
+                    <h1 class="display-4 fw-bold font-serif mb-3">Welcome Back to Your Urban Oasis</h1>
+                    <p class="lead opacity-90">Log in to track your plant deliveries, access your digital care passports, or chat instantly with our greenhouse botanists.</p>
+                </div>
+                <p class="small opacity-70">&copy; 2026 Sprout & Co. Nursery.</p>
+            </div>
+
+            <!-- Right Side: Clean Login Form -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center p-5">
+                <div class="w-100 style-holder" style="max-width: 420px;">
+                    <!-- Mobile Logo Only -->
+                    <div class="text-center d-lg-none mb-4">
+                        <a class="text-success fs-2 fw-bold text-decoration-none font-serif" href="index.html">🌱 Sprout & Co.</a>
+                    </div>
+
+                    <div class="mb-4 text-center text-lg-start">
+                        <h2 class="fw-bold text-dark-emphasis font-serif">Customer Sign In</h2>
+                        <p class="text-muted small">Access your personalized plant health dashboard</p>
+                    </div>
+
+                    <!-- Change line 38 to this -->
+<!-- Change line 38 to this -->
+<form action="admin.html" method="GET">
+                        <!-- Email Input -->
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control rounded-3 shadow-none" id="customerEmail" placeholder="name@example.com" required>
+                            <label for="customerEmail" class="text-muted">Email address</label>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control rounded-3 shadow-none" id="customerPassword" placeholder="Password" required>
+                            <label for="customerPassword" class="text-muted">Password</label>
+                        </div>
+
+                        <!-- Options Dropdown Row -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 small">
+                            <div class="form-check">
+                                <input class="form-check-input text-success shadow-none" type="checkbox" value="" id="rememberMe">
+                                <label class="form-check-label text-muted" for="rememberMe">Remember device</label>
+                            </div>
+                            <a href="#" class="text-success text-decoration-none fw-medium">Forgot Password?</a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button class="btn btn-success w-100 py-3 fw-bold rounded-3 shadow-sm mb-3" type="submit">Enter Dashboard</button>
+                    </form>
+
+                    <!-- Bottom Sign Up Redirection Hook -->
+                    <div class="text-center small text-muted">
+                        New Specimen Collector? <a href="#" class="text-success text-decoration-none fw-bold">Create an Account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

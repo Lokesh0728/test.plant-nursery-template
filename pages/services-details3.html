@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Maintenance & Plant Care | Sprout & Co.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <style>
+        /* Smooth Transition Effects for Dark/Light structural shifts */
+        body, nav, footer, .card-quote, .category-card, .card {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+         .navbar-brand { 
+            font-weight: 800; 
+            letter-spacing: -0.03em;
+            color: var(--primary-green) !important; 
+        }
+
+        /* Custom Dynamic Switch Styling */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--bs-success);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-switch-btn:hover {
+            background-color: rgba(25, 135, 84, 0.2);
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--bs-success);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Theme state indicator logic */
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        .theme-switch-icon {
+            width: 14px;
+            height: 14px;
+            fill: #ffffff;
+        }
+
+        .bg-icon-placeholder {
+            width: 16px;
+            height: 16px;
+            fill: var(--bs-success);
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        /* Global Announcement Theme adjustments */
+        .announcement-banner {
+            background-color: #112d1d;
+            color: #e2f0e7;
+        }
+        [data-bs-theme="dark"] .announcement-banner {
+            background-color: #0c1a11;
+            color: #a3cfbb;
+        }
+
+        /* Hero Text & Card color adaptations based on active context */
+        [data-bs-theme="light"] .card-quote {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        [data-bs-theme="dark"] .card-quote {
+            background-color: rgba(33, 37, 41, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .concierge-banner {
+            background: linear-gradient(135deg, #198754, #0f5132);
+        }
+
+        .hover-success:hover {
+            color: var(--bs-success) !important;
+        }
+        
+        .hover-white:hover {
+            color: #ffffff !important;
+        }
+
+        /* Step Timeline Styling */
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(25, 135, 84, 0.1);
+            color: var(--bs-success);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom active fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+                
+                  <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3 text-success">Corporate Maintenance</h1>
+                <p class="lead">Keep your workspace vibrant, professional, and pristine. Our dedicated horticultural staff handles routine upkeep, diagnostic watering, and seasonal care for commercial properties.</p>
+                <img src="/assets/images/Maintenance.jpg" class="img-fluid rounded-4 mb-4" alt="Corporate office interior featuring managed plant layouts">
+                
+                <h2 class="h3 fw-bold mt-5 mb-4">Worry-Free Greenery for Professional Workspaces</h2>
+                <p>A thriving green office improves employee wellness, filters indoor air pollutants, and elevates corporate presentation. Our Corporate Maintenance framework completely offloads plant responsibilities from your staff. We schedule seamless site updates during your preferred operational windows, ensuring zero workflow interruptions.</p>
+                
+                <div class="row g-4 my-3">
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded-3 h-100 bg-body-tertiary">
+                            <h4 class="h6 fw-bold text-success">📆 Scheduled Care Visits</h4>
+                            <p class="small mb-0 opacity-75">Weekly or bi-weekly plant rotations including precision watering, dusting, leaf-polishing, and structural pruning updates.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded-3 h-100 bg-body-tertiary">
+                            <h4 class="h6 fw-bold text-success">🛡️ Full Replacements Covered</h4>
+                            <p class="small mb-0 opacity-75">If an office plant naturally declines or loses its aesthetic structure under our plan, we swap it out with a fresh replacement variant for free.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded-3 h-100 bg-body-tertiary">
+                            <h4 class="h6 fw-bold text-success">🪲 Bio-Safe Pest Containment</h4>
+                            <p class="small mb-0 opacity-75">Proactive application of scent-free, completely organic micro-treatments to safeguard shared enterprise workspaces from infestation bugs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded-3 h-100 bg-body-tertiary">
+                            <h4 class="h6 fw-bold text-success">📊 Nutrient Analytics & Audits</h4>
+                            <p class="small mb-0 opacity-75">Our teams actively check soil moisture parameters and track automated commercial lighting grids to maximize flora lifespans.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="h3 fw-bold mt-5 mb-4">Our Standard Care Lifecycle</h2>
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex gap-3 align-items-start">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h5 class="fw-bold mb-1">On-Site Workspace Inventory</h5>
+                            <p class="opacity-75">We catalog all existing layout specimens, grade baseline moisture statuses, and check commercial structural lighting factors.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Tailored Maintenance Cadence</h5>
+                            <p class="opacity-75">Our certified plant specialists arrive quietly on assigned days to handle deep nourishment, pruning, and stabilization tasks behind the scenes.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 align-items-start">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Ongoing Biome Optimization</h5>
+                            <p class="opacity-75">Enjoy beautifully maintained corporate aesthetics alongside ongoing digital summary updates, and seasonal shifts tailored for holiday intervals.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="h3 fw-bold mt-5 mb-4">Explore Corporate Service Tiers</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-success-subtle text-success mb-2">Boutique</span>
+                                <h4 class="card-title fw-bold">Studio Office Upkeep</h4>
+                                <p class="card-text opacity-75 small">Ideal for boutique agencies, tech hubs, or storefront entries hosting up to 25 primary statement plants. Bi-weekly standard checks.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-primary-subtle text-primary mb-2">Enterprise</span>
+                                <h4 class="card-title fw-bold">Commercial Infrastructure</h4>
+                                <p class="card-text opacity-75 small">Comprehensive weekly care routines for multi-floor open environments, large green-walls, atriums, and shared corporate common spaces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="h4 fw-bold mt-5 mb-3">Frequently Asked Questions</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                Will your maintenance visits disrupt our client meetings or employees?
+                            </button>
+                        </h3>
+                        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body opacity-75">Not at all. We coordinate closely with your facility manager to schedule care windows early in the morning, late in the evening, or during specific weekend shifts to maintain quiet operations.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                Does Corporate Maintenance include plants that we bought from other sellers?
+                            </button>
+                        </h3>
+                        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body opacity-75">Yes! During our initial workspace walkthrough inventory audit, we evaluate outside plant specimens. If they are structurally viable, we integrate them seamlessly right into our subscription service grid.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                                How do your replacement guarantees work for business clients?
+                            </button>
+                        </h3>
+                        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body opacity-75">If any active specimen under our premium corporate program begins dropping foliage or loses its presentation quality, our staff handles the removal and sets up an identical replacement at no additional charge to your company invoice.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="p-4 rounded-4 shadow-sm border sticky-top" style="background-color: var(--card-bg); top: 100px;">
+                    <h3 class="h5 fw-bold mb-4">Corporate Packages</h3>
+                    <table class="table align-middle">
+                        <thead><tr><th>Plan Level</th><th class="text-end">Monthly Fee</th></tr></thead>
+                        <tbody>
+                            <tr><td>Studio Office Care</td><td class="text-end fw-bold text-success">$85/mo</td></tr>
+                            <tr><td>Enterprise Workspace</td><td class="text-end fw-bold text-success">$240/mo</td></tr>
+                            <tr><td>Custom Green Wall Hub</td><td class="text-end fw-bold text-success">Quote Basis</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="my-4 border-top pt-3">
+                        <h6 class="fw-bold small text-uppercase text-secondary tracking-wider">What's Included:</h6>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 opacity-75 mt-2">
+                            <li>✓ Professional Pruning, Shading & Cleaning</li>
+                            <li>✓ Subsoil Moisture Assessment Metrics</li>
+                            <li>✓ 100% Free Specimen Replacement Coverage</li>
+                            <li>✓ Scent-Free Organic Pest Prevention Management</li>
+                            <li>✓ Dedicated Portal Billing & Priority Support</li>
+                        </ul>
+                    </div>
+
+                    <a href="contact.html" class="btn btn-success w-100 py-2.5 mt-2 fw-bold">Request Enterprise Proposal</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white-50 py-5 mt-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-start align-items-start">
+                
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">
+                        Cultivating joy, green spaces, and premium acclimatized indoor plants since 2018. We bridge the gap between greenhouse-grade care and your modern living spaces.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">🌐</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📸</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">👥</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📌</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Explore</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-white">Home Base</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none hover-white">Our Story</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none hover-white">Browse Plants</a></li>
+                        <li><a href="care.html" class="text-white-50 text-decoration-none hover-white">Botanist Guides</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Nursery Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none hover-white">Help Desk & Contact</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Shipping & Delivery Rates</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">30-Day Plant Guarantee</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Nursery FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Greenhouse</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane, Eco District</p>
+                    <p class="small text-white-50 mb-3">
+                        <span class="text-white">Mon - Sat:</span> 9:00 AM - 6:00 PM<br>
+                        <span class="text-white">Sunday:</span> 11:00 AM - 4:00 PM
+                    </p>
+                    
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm border border-secondary" style="max-width: 280px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary my-4">
+            
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-2 mb-sm-0">© 2026 Sprout & Co. Nursery. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

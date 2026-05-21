@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Plant Nursing & Botanical Stewardship | Sprout & Co.</title>
+
+    <!-- Premium Editorial Typography Framework -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <style>
+        /* ==========================================================================
+           1. PREMIUM DESIGN SYSTEM VARIABLES (LIGHT / DARK LOGIC)
+           ========================================================================== */
+        :root, [data-bs-theme="light"] {
+            --primary-green: #0f3421;      /* Ultra-deep British Racing Green */
+            --accent-sage: #4ea8de;        
+            --botanical-glow: #64dfdf;
+            --dark-charcoal: #0b100d;      
+            --light-cream: #fafcfb;        /* Porcelain luxury canvas */
+            --card-bg: #ffffff;
+            --section-accent-bg: #f2f6f3;  /* Soft sage-tinted mist */
+            --muted-text: #4a574e;
+            --table-border: #e1e8e3;
+            --gold-accent: #bfa17a;        /* Subtle luxury detail tone */
+        }
+
+        [data-bs-theme="dark"] {
+            --primary-green: #74c69d;      
+            --accent-sage: #95d5b2;
+            --botanical-glow: #40916c;
+            --dark-charcoal: #f3f7f4;
+            --light-cream: #080c0a;    
+            --card-bg: #101512;        
+            --section-accent-bg: #151d19; 
+            --muted-text: #9bb0a2;     
+            --table-border: #212c24;
+            --gold-accent: #d4c1a5;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL STRUCTURES & EDITORIAL TYPOGRAPHY
+           ========================================================================== */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-cream); 
+            color: var(--dark-charcoal); 
+            letter-spacing: -0.01em;
+        }
+
+        h1, h2, h3, .font-heading { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            letter-spacing: -0.03em;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        body, nav, footer, .card, .table, th, td, input, button, select, .feature-icon-box {
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .navbar-brand { 
+            font-weight: 800; 
+            color: var(--primary-green) !important;
+            letter-spacing: -0.03em;
+
+        }
+        
+        nav.bg-body { background-color: var(--card-bg) !important; }
+        .text-muted { color: var(--muted-text) !important; }
+        .text-success { color: var(--primary-green) !important; }
+        
+        .btn-success { 
+            background-color: var(--primary-green); 
+            border-color: var(--primary-green); 
+            font-weight: 600;
+            padding: 0.85rem 2.2rem;
+            border-radius: 100px;
+        }
+        .btn-success:hover { 
+            background-color: var(--accent-sage); 
+            border-color: var(--accent-sage); 
+            color: #ffffff !important;
+        }
+
+        /* ==========================================================================
+           3. CUSTOM LUXURY LAYOUT INTERFACES & EFFECTS
+           ========================================================================== */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.08);
+            border: 1px solid var(--table-border);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px;
+            position: relative;
+            width: 64px;
+            height: 32px;
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--primary-green);
+            color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(32px);
+        }
+
+        /* Asymmetrical Editorial Framework */
+        .premium-hero {
+            background-color: var(--section-accent-bg);
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(11, 26, 17, 0.12);
+        }
+
+        /* Architectural Stat Cards */
+        .dashboard-card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid var(--table-border) !important;
+            border-radius: 28px !important;
+            padding: 2.5rem !important;
+        }
+
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(15, 52, 33, 0.08) !important;
+        }
+
+        .feature-icon-box {
+            width: 64px;
+            height: 64px;
+            background-color: var(--section-accent-bg);
+            color: var(--primary-green);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Pricing Tier Architecture updates */
+        .pricing-tier-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--table-border);
+            border-radius: 32px;
+            padding: 3.5rem 2.5rem !important;
+        }
+        .pricing-tier-card.featured {
+            border: 2px solid var(--gold-accent);
+            position: relative;
+        }
+        .pricing-tier-card.featured::before {
+            content: "ARCHITECTURAL CHOICE";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-accent);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            padding: 5px 22px;
+            border-radius: 30px;
+        }
+
+        .step-pill {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--table-border);
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Premium Navigation Block -->
+     <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    
+                    <!-- HOME DROPDOWN (UPDATED) -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold text-success" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Home
+                        </a>
+                        <ul class="dropdown-menu border-0 rounded-4 p-2">
+                            <li><a class="dropdown-item rounded-3" href="index.html">Home 1</a></li>
+                            <li><a class="dropdown-item rounded-3" href="home.html">Home 2</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+   
+                
+               
+   <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+                             <ul class="navbar-nav mx-auto gap-lg-3 text-center my-3 my-lg-0">
+
+   
+
+
+    <!-- ADMIN DROPDOWN -->
+    <li class="nav-item dropdown">
+
+        <a class="nav-link dropdown-toggle fw-semibold text-dark"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown">
+
+            Admin
+
+        </a>
+
+        <ul class="dropdown-menu shadow border-0 rounded-4 p-2">
+
+            <li>
+                <a class="dropdown-item rounded-3"
+                    href="login.html">
+
+                    Dashboard
+
+                </a>
+            </li>
+
+            
+
+    
+        </ul>
+
+    </li>
+
+</ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Editorial Asymmetrical Hero Block -->
+    <header class="premium-hero overflow-hidden border-bottom">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge border border-success-subtle bg-success-subtle text-success px-3 py-2 rounded-pill mb-4 fw-bold tracking-wider text-uppercase small">
+                        Scientific Plant Cultivation & Nursing
+                    </span>
+                    <h1 class="display-3 fw-bold mb-4">
+                        Elite Plant Nursing <span class="-font text-success italic">& Botanical Care</span>
+                    </h1>
+                    <p class="lead fs-5 text-muted mb-4 lh-lg">
+                        Transform delicate flora into resilient architectural statements. Our expert horticulturalists deploy tailored incubation matrixes, root ICU protocols, and micro-climate adaptation mechanics to maximize ecosystem survival metrics.
+                    </p>
+                   <div class="d-flex flex-wrap gap-3 ">
+    <a href="shop.html" class="btn btn-success btn-lg px-4 shadow-sm">
+        View Nursing Tiers
+    </a>
+    <a href="shop.html" class="btn btn-success btn-lg px-4 shadow-sm">
+       Request Diagnostic Audit
+    </a>
+    
+    
+</div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1200&h=900" class="w-100 object-fit-cover" style="height: 520px;" alt="High-End Minimalist Greenhouse Plant Nursing Facility">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Value Matrix Ecosystem Section -->
+    <section class="container py-5 my-5">
+        <div class="row justify-content-center text-center mb-5 pb-3">
+            <div class="col-lg-7">
+                <h2 class="display-5 fw-bold mb-3">Clinical Botanical Protocols</h2>
+                <p class="text-muted fs-5">We engineer clinical nursing environments to heal, adapt, and scale rare and vulnerable organic infrastructure.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm dashboard-card hover-lift">
+                    <div class="feature-icon-box mb-4 fs-3">🧪</div>
+                    <h3 class="h5 fw-bold mb-3">Therapeutic Root Calibration</h3>
+                    <p class="text-muted small lh-lg mb-0">Our specialists correct sub-surface rot and compact soil trauma by executing dynamic root aeration surgeries and applying custom microbial inoculants directly to the specimen.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm dashboard-card hover-lift">
+                    <div class="feature-icon-box mb-4 fs-3">🌡️</div>
+                    <h3 class="h5 fw-bold mb-3">Ecosystem Micro-Conditioning</h3>
+                    <p class="text-muted small lh-lg mb-0">Specimens are assigned localized atmospheric profiles regulating dew point index, precise PAR lighting intensities, and soil hydration cycles tailored to native profiles.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm dashboard-card hover-lift">
+                    <div class="feature-icon-box mb-4 fs-3">🛡️</div>
+                    <h3 class="h5 fw-bold mb-3">Organic Pathogen Shielding</h3>
+                    <p class="text-muted small lh-lg mb-0">We employ purely biological, predatory-insect and botanical oil integration frameworks to eradicate pests and structural fungal blights safely without dangerous synthetics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operational Workflow Split Grid Blueprint -->
+    <section class="py-5 border-top border-bottom" style="background-color: var(--section-accent-bg);">
+        <div class="container py-4">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <h2 class="display-5 fw-bold mb-3">The Incubation Pipeline</h2>
+                    <p class="text-muted mb-4">How our nurseries transition compromised botanical structures into magnificent structural installations.</p>
+                    <img src="https://images.unsplash.com/photo-1530968464165-7a1861cbaf9f?auto=format&fit=crop&q=80&w=800&h=600" class="img-fluid rounded-4 shadow-sm object-fit-cover d-none d-lg-block" style="height: 300px; width: 100%;" alt="Horticultural Botanist Working inside Nursing Lab">
+                </div>
+                <div class="col-lg-7">
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex gap-3 align-items-start p-3 bg-body rounded-4 border">
+                            <div class="step-pill shadow-sm">01</div>
+                            <div>
+                                <h4 class="h5 fw-bold mb-1">Spectroscopy & Tissue Analysis</h4>
+                                <p class="text-muted small mb-0">Botanists complete chlorophyll and micro-nutrient assessments to isolate metabolic deficiencies and architectural biological stressors immediately.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-start p-3 bg-body rounded-4 border">
+                            <div class="step-pill shadow-sm">02</div>
+                            <div>
+                                <h4 class="h5 fw-bold mb-1">Nursery ICU Quarantine Iterations</h4>
+                                <p class="text-muted small mb-0">Vulnerable assets undergo rigorous environmental normalization inside closed clean-rooms to optimize immunity before placement stabilization.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-start p-3 bg-body rounded-4 border">
+                            <div class="step-pill shadow-sm">03</div>
+                            <div>
+                                <h4 class="h5 fw-bold mb-1">Biophilic Space Rehabilitation Logs</h4>
+                                <p class="text-muted small mb-0">Every plant is integrated with real-time digital metric tags, logging growth indexes and feeding parameters directly to our central analytics app.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Transparent Pricing Matrix Tier -->
+    <section id="pricing" class="container py-5 my-5">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold mb-2">Botanical Investment Tiers</h2>
+                <p class="text-muted">Predictable, premium nursing solutions calibrated to architectural demands and inventory value.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="pricing-tier-card h-100 d-flex flex-column justify-content-between hover-lift">
+                    <div>
+                        <h4 class="fw-bold fs-4 text-success mb-2">Conservatory Tier</h4>
+                        <p class="text-muted small">Designed for premium residences, boutique storefront spaces, and private green collections hosting rare tropical varieties.</p>
+                        <div class="my-4">
+                            <span class="display-4 fw-bold text-success">$120</span>
+                            <span class="text-muted small fw-medium">/ billing period</span>
+                        </div>
+                        <hr class="my-4 opacity-50">
+                        <ul class="list-unstyled small d-flex flex-column gap-3 text-muted mb-4">
+                            <li>✓ Bi-weekly specialized botanist home checkups</li>
+                            <li>✓ Micronutrient root injection protocols</li>
+                            <li>✓ Dynamic canopy shaping and polish</li>
+                            <li class="text-decoration-line-through opacity-50">✗ Dedicated off-site lab ICU quarantine access</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn btn-outline-success w-100 py-2.5 rounded-pill fw-semibold">Deploy Conservatory Protocol</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="pricing-tier-card featured h-100 d-flex flex-column justify-content-between hover-lift shadow-sm">
+                    <div>
+                        <h4 class="fw-bold fs-4 text-success mb-2">Atrium Architecture</h4>
+                        <p class="text-muted small">Engineered for large luxury corporate common spaces, intensive botanical installations, and high-stakes commercial interiors.</p>
+                        <div class="my-4">
+                            <span class="display-4 fw-bold text-success">$355</span>
+                            <span class="text-muted small fw-medium">/ billing period</span>
+                        </div>
+                        <hr class="my-4 opacity-50">
+                        <ul class="list-unstyled small d-flex flex-column gap-3 text-muted mb-4">
+                            <li>✓ High-priority weekly multi-point diagnostics</li>
+                            <li>✓ Unlimited lab-grade nursery ICU asset isolation</li>
+                            <li>✓ Premium soil microbial matrix replacement logistics</li>
+                            <li>✓ Comprehensive biological asset value insurance</li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn btn-success w-100 py-2.5 rounded-pill fw-semibold shadow-sm">Secure Atrium Framework</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean Industrial Footer Module -->
+    <footer class="bg-dark text-white-50 py-5 border-top">
+        <div class="container py-3">
+            <div class="row g-4 text-start align-items-start">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">
+                        Pioneering clinical greenhouse engineering, controlled-environment botanical incubation, and premium biophilic architecture frameworks since 2018.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Nursery</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Lab Facility</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Rare Specimen ICU</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Support Systems</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Emergency Diagnostics</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Botanical Asset Registry</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Headquarters</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane, New York, NY</p>
+                    <div class="ratio ratio-16x9 rounded overflow-hidden border border-secondary" style="max-width: 280px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-0">© 2026 Sprout & Co. Laboratories. All engineering rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

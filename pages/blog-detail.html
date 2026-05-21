@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post | Sprout & Co.</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE THEME SYSTEM VARIABLE SETS (Unified with Bootstrap 5 Data Attribute)
+           ========================================================================== */
+        :root, [data-bs-theme="light"] {
+            --primary-green: #2c5e43;
+            --accent-sage: #8fbc8f;
+            --dark-charcoal: #2b2b2b;
+            --light-cream: #f9f8f6;
+            --card-bg: #ffffff;
+            --border-color: rgba(0,0,0,0.1);
+            --muted-text: #6c757d;
+            --warning-bg: #fff3cd;
+        }
+
+        [data-bs-theme="dark"] {
+            --primary-green: #4da373;
+            --dark-charcoal: #f9f8f6;
+            --light-cream: #121814;
+            --card-bg: #1a231d;
+            --border-color: rgba(255,255,255,0.1);
+            --muted-text: #a0aba5;
+            --warning-bg: #2c2514;
+        }
+
+        /* Smooth global layout transitions */
+        body, nav, footer, .card, .theme-switch-btn, .sidebar-box {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--light-cream); 
+            color: var(--dark-charcoal); 
+        }
+
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .navbar-brand { font-weight: 700; color: var(--primary-green) !important; }
+        .text-success { color: var(--primary-green) !important; }
+        .text-muted { color: var(--muted-text) !important; }
+
+        /* Dynamic Custom Toggle Switch Base Styling */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--primary-green);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+        }
+
+        .theme-switch-btn:hover {
+            background-color: rgba(25, 135, 84, 0.2);
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Slide mechanics when data attribute switches toggles */
+        [data-bs-theme="dark"] .theme-switch-btn .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        .theme-switch-icon {
+            width: 14px;
+            height: 14px;
+            fill: #ffffff;
+        }
+
+        /* Container Layout Custom Modifiers */
+        .card, .sidebar-box, .table { 
+            background-color: var(--card-bg) !important; 
+            color: var(--dark-charcoal) !important; 
+            border-color: var(--border-color) !important; 
+        }
+        
+        .warning-box {
+            background-color: var(--warning-bg) !important;
+            border-color: rgba(255, 193, 7, 0.3) !important;
+        }
+
+        .table td, .table th {
+            color: var(--dark-charcoal) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        /* Hover Utilities */
+        .hover-white {
+            transition: color 0.2s ease;
+        }
+        .hover-white:hover {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+                
+               <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN BODY POST GRID LAYOUT -->
+    <div class="container my-5">
+        <div class="row g-5">
+            
+            <!-- Main Content Area Column -->
+            <main class="col-lg-8">
+                <!-- Article Header Context -->
+                <span class="text-success fw-bold text-uppercase small tracking-wide">Watering Tips</span>
+                <h1 class="display-4 fw-bold mt-1 mb-3">Signs of Overwatered Soil Base</h1>
+                <p class="text-muted small mb-4">Published May 16, 2026 &bull; By Horticulturist Lead</p>
+                <img src="/assets/images/watertip.jpg" class="img-fluid rounded-4 mb-4 w-100" style="max-height: 450px; object-fit: cover;" alt="Monstera leaves tracking structural water lines">
+                
+                <!-- Integrated Care Guide Component -->
+                <article class="care-guide-content">
+                    <p class="lead mb-4">
+                        The most common challenge indoor gardeners face is managing proper hydration cycles. While it is easy to assume drooping leaves mean a plant needs a drink, it often signals the exact opposite—root suffocation caused by standing water. Soil needs a balance of water and air pockets; when those pockets stay filled indefinitely, the roots can no longer breathe.
+                    </p>
+
+                    <!-- Warning Symptoms Callout Card -->
+                    <div class="card p-4 rounded-4 mb-5 shadow-sm warning-box">
+                        <h3 class="h5 fw-bold text-warning-emphasis mb-3 d-flex align-items-center gap-2">
+                            🚨 Major Warning Signs of an Overwatered Soil Base
+                        </h3>
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li class="list-group-item bg-transparent px-0 border-secondary border-opacity-10 text-reset">
+                                <strong>Limp, Yellowing Foliage:</strong> Leaves feel soft, limp, and almost translucent, typically starting from the bottom layers of the plant up.
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 border-secondary border-opacity-10 text-reset">
+                                <strong>Persistent Moisture & Gnats:</strong> Top two inches of soil remain wet for over a week, creating an ideal breeding environment for tiny black fungus gnats.
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 border-secondary border-opacity-10 text-reset">
+                                <strong>Green Mold or Algae:</strong> A velvety green layer or white mineral-like crust forming over completely stagnant, un-aerated soil layers.
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 border-secondary border-opacity-10 text-reset">
+                                <strong>Edema Blisters:</strong> Extreme cell pressure forces internal leaf moisture levels to rupture, producing tiny, raised, corky bumps.
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 border-0 text-reset">
+                                <strong>Sour, Swampy Odor:</strong> A foul, rotting-egg stench produced by destructive anaerobic bacteria active at the base of the pot.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Root Inspection Metric Table -->
+                    <h3 class="h4 fw-bold mb-3">How to Inspect the Soil and Roots</h3>
+                    <p class="text-muted small mb-4">Gently slide the plant out of its container and inspect its structural root network directly:</p>
+                    
+                    <div class="table-responsive mb-5">
+                        <table class="table align-middle border">
+                            <thead>
+                                <tr>
+                                    <th style="width: 30%;">Root Condition</th>
+                                    <th style="width: 45%;">What It Means</th>
+                                    <th style="width: 25%;">Action Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold text-success">White & Firm</td>
+                                    <td>Healthy roots with functional capillary respiration processing soil nutrients.</td>
+                                    <td>Soil health is fine; evaluate external light or leaf pest variables.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-danger">Brown, Mushy & Slimy</td>
+                                    <td>Active Root Rot. Anaerobic bacteria are destroying foundational cellular roots.</td>
+                                    <td><span class="badge bg-danger px-2.5 py-1.5">Immediate Intervention</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Step-by-Step Recovery Routine -->
+                    <h3 class="h4 fw-bold mb-4">Step-by-Step Recovery Plan</h3>
+                    <div class="row g-4 mb-4">
+                        <!-- Step 1 -->
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 h-100 border">
+                                <div class="badge bg-success mb-3 px-3 py-2 rounded-pill">Step 01</div>
+                                <h4 class="h6 fw-bold mb-2">Stop Watering Immediately</h4>
+                                <p class="small text-muted mb-0">Isolate the container into high-quality bright, indirect lighting paths and enhance spatial airflow structures to jumpstart structural soil evaporation processes.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 h-100 border">
+                                <div class="badge bg-success mb-3 px-3 py-2 rounded-pill">Step 02</div>
+                                <h4 class="h6 fw-bold mb-2">Trim Rotten Masses</h4>
+                                <p class="small text-muted mb-0">Rinse away decaying, waterlogged mud layers from your root balls and utilize sanitized shears to prune mushy brown strands back to white tissue lines.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 h-100 border">
+                                <div class="badge bg-success mb-3 px-3 py-2 rounded-pill">Step 03</div>
+                                <h4 class="h6 fw-bold mb-2">Repot into Well-Aerated Mix</h4>
+                                <p class="small text-muted mb-0">Discard damaged substrates. Replant into completely clean potting soil blended heavily with perlite, coarse sand, or bark chips to create loose drainage networks.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 h-100 border">
+                                <div class="badge bg-success mb-3 px-3 py-2 rounded-pill">Step 04</div>
+                                <h4 class="h6 fw-bold mb-2">Switch to Terracotta Pots</h4>
+                                <p class="small text-muted mb-0">Consider shifting overwatered items into porous, unglazed terracotta pots; clay surfaces efficiently breathe and absorb excessive water pools outwards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article> 
+            </main>
+
+            <!-- Sidebar Widgets Column -->
+            <aside class="col-lg-4">
+                <div class="sidebar-box p-4 rounded-4 border shadow-sm " style="top: 100px;">
+                    <h3 class="h5 fw-bold mb-3">Trending Articles</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3">
+                            <a href="#" class="text-decoration-none text-success fw-medium d-block">How to propagate Pothos cuts in pure tap water cells</a>
+                            <small class="text-muted">3 min read time</small>
+                        </li>
+                        <li class="mb-3">
+                            <a href="#" class="text-decoration-none text-success fw-medium d-block">Ultimate repotting guides for clay versus plastic pots</a>
+                            <small class="text-muted">6 min read time</small>
+                        </li>
+                        <li>
+                            <a href="#" class="text-decoration-none text-success fw-medium d-block">Top 5 low-light plants that thrive in office environments</a>
+                            <small class="text-muted">4 min read time</small>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            
+        </div>
+    </div>
+
+    <!-- EXPANDED MODERN FOOTER -->
+    <footer class="bg-dark text-white-50 py-5 mt-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-start align-items-start">
+                
+                <!-- Column 1: Brand & About -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">
+                        Cultivating joy, green spaces, and premium acclimatized indoor plants since 2018. We bridge the gap between greenhouse-grade care and your modern living spaces.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">🌐</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📸</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">👥</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📌</a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Navigation Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Explore</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-white">Home Base</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none hover-white">Our Story</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none hover-white">Browse Plants</a></li>
+                        <li><a href="care.html" class="text-white-50 text-decoration-none hover-white">Botanist Guides</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Customer Care Services -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Nursery Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none hover-white">Help Desk & Contact</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Shipping & Delivery Rates</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">30-Day Plant Guarantee</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Nursery FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Location, Hours & Medium Embedded Map -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Greenhouse</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane, Eco District</p>
+                    <p class="small text-white-50 mb-3">
+                        <span class="text-white">Mon - Sat:</span> 9:00 AM - 6:00 PM<br>
+                        <span class="text-white">Sunday:</span> 11:00 AM - 4:00 PM
+                    </p>
+                    
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm border border-secondary" style="max-width: 280px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Border Dividers and Legalities -->
+            <hr class="border-secondary my-4">
+            
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-2 mb-sm-0">&copy; 2026 Sprout & Co. Nursery. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- DARK MODE CONTROLLER JAVASCRIPT -->
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

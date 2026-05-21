@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprout & Co. | Our Plants</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    
+    <link rel="icon" type="image/png" href="/assets/images/logo.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+    
+    
+    <style>
+        /* Smooth Transition Effects for Dark/Light structural shifts */
+        body, nav, footer, .card-quote, .category-card {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Custom Dynamic Switch Styling */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--bs-success);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-switch-btn:hover {
+            background-color: rgba(25, 135, 84, 0.2);
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--bs-success);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Theme state indicator logic */
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        .theme-switch-icon {
+            width: 14px;
+            height: 14px;
+            fill: #ffffff;
+        }
+
+        .bg-icon-placeholder {
+            width: 16px;
+            height: 16px;
+            fill: var(--bs-success);
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        /* Global Announcement Theme adjustments */
+        .announcement-banner {
+            background-color: #112d1d;
+            color: #e2f0e7;
+        }
+        [data-bs-theme="dark"] .announcement-banner {
+            background-color: #0c1a11;
+            color: #a3cfbb;
+        }
+
+        /* Hero Text & Card color adaptations based on active context */
+        [data-bs-theme="light"] .card-quote {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        [data-bs-theme="dark"] .card-quote {
+            background-color: rgba(33, 37, 41, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .concierge-banner {
+            background: linear-gradient(135deg, #198754, #0f5132);
+        }
+
+        .hover-success:hover {
+            color: var(--bs-success) !important;
+        }
+    </style>
+    <style>
+
+        /* ==========================================================================
+           1. CORE THEME SYSTEM VARIABLE SETS (Light/Dark Engine)
+           ========================================================================== */
+        :root, [data-bs-theme="light"] {
+            --primary-green: #2c5e43;
+            --accent-sage: #8fbc8f;
+            --dark-charcoal: #2b2b2b;
+            --light-cream: #f9f8f6;
+            --card-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --muted-text: #6c757d;
+        }
+
+        [data-bs-theme="dark"] {
+            --primary-green: #4da373;
+            --accent-sage: #8fbc8f;
+            --dark-charcoal: #f9f8f6;
+            --light-cream: #121814;    
+            --card-bg: #1a231d;        
+            --border-color: rgba(255, 255, 255, 0.15);
+            --muted-text: #a0aba5;     
+        }
+
+        /* Layout & Component Transitions */
+        body, nav, .shop-hero-banner, .card, aside .bg-white, h1, h2, h3, p, label {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-cream); 
+            color: var(--dark-charcoal); 
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        /* Overriding hardcoded styles with theme variables */
+        .navbar-brand { font-weight: 800; color: var(--primary-green) !important;  letter-spacing: -0.03em;}
+        .text-success { color: var(--primary-green) !important; }
+        .btn-success { background-color: #2c5e43; border-color: #2c5e43; }
+        .btn-success:hover { background-color: #1e412e; border-color: #1e412e; }
+        .btn-outline-success { color: var(--primary-green); border-color: var(--primary-green); }
+        .btn-outline-success:hover { background-color: var(--primary-green); color: #fff; }
+
+        /* Modern Filter Toggle Button Elements */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--primary-green);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        /* Custom Card Enhancements */
+        .plant-card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--dark-charcoal) !important;
+        }
+
+        .filter-box {
+            background-color: var(--card-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--dark-charcoal) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom active fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+                   <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+                
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO BANNER SECTION -->
+    <div class="shop-hero-banner mb-5 py-5" style="background-color: var(--card-bg); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                
+                <!-- Left Side: Typography Content -->
+                <div class="col-lg-7 order-2 order-lg-1">
+                    <span class="badge bg-success-subtle text-success fw-bold px-3 py-2 rounded-pill mb-3 text-uppercase tracking-wider">
+                        🌱 Welcome to Sprout & Co.
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3" style="color: var(--dark-charcoal);">Bring Life to Your Living Space</h1>
+                    <p class="lead mb-4" style="color: var(--dark-charcoal); opacity: 0.85;">
+                        Discover a curated selection of healthy, hand-picked indoor plants, low-light workspace companions, and vibrant succulents designed to make your home thrive.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="shop.html" class="btn btn-success btn-lg px-4 py-3 fw-bold shadow-sm">
+                            Explore Collection
+                        </a>
+                        <a href="care.html" class="btn btn-outline-success btn-lg px-4 py-3 fw-bold">
+                            View Care Guides
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Dedicated Visual Image Space -->
+                <div class="col-lg-5 order-1 order-lg-2 text-center">
+                    <div class="position-relative d-inline-block">
+                        <div class=""></div>
+                        <img src="/assets/images/art.png"
+                             alt="Lush Monstera Deliciosa leaf growth detail" 
+                             class="img-fluid rounded-4 shadow" 
+                             style="max-height: 500px; object-fit: cover; position: relative; z-index: 2;">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SHOP LAYOUT CONTAINER -->
+    <div class="container my-5">
+        <div class="row">
+            
+            <!-- Sidebar Filters Column -->
+            <aside class="col-lg-3 mb-4">
+                <div class="filter-box p-4 rounded shadow-sm bg-white">
+                    <h3 class="h5 fw-bold mb-3">Filter by Category</h3>
+                    
+                    <!-- Environment Section -->
+                    <h4 class="h6 fw-bold text-success mt-3 mb-2">Environment</h4>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="indoor" value="indoor">
+                        <label class="form-check-label" for="indoor">Indoor Plants</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="low-light" value="low-light">
+                        <label class="form-check-label" for="low-light">Low Light Tolerance</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="succulents" value="succulents">
+                        <label class="form-check-label" for="succulents">Succulents & Cacti</label>
+                    </div>
+
+                    <hr class="my-3 opacity-25">
+
+                    <!-- Care Level & Features Section -->
+                    <h4 class="h6 fw-bold text-success mb-2">Plant Features</h4>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="beginner" value="beginner">
+                        <label class="form-check-label" for="beginner">Beginner-Friendly</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="pet-friendly" value="pet-friendly">
+                        <label class="form-check-label" for="pet-friendly">🐾 Pet-Friendly</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="variegated" value="variegated">
+                        <label class="form-check-label" for="variegated">Variegated Foliage</label>
+                    </div>
+
+                    <hr class="my-3 opacity-25">
+
+                    <!-- Size Sizing Layout Section -->
+                    <h4 class="h6 fw-bold text-success mb-2">Size</h4>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="size-small" value="small">
+                        <label class="form-check-label" for="size-small">Tabletop / Small</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input type="checkbox" class="form-check-input filter-checkbox" id="size-large" value="large">
+                        <label class="form-check-label" for="size-large">Floor / Large Statement</label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Grid Items Grid Column -->
+            <main class="col-lg-9">
+                <h2 class="mb-4">Explore Our Collection</h2>
+                <div class="row g-4">
+                    
+                    <!-- Item 1: Rose -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card plant-card shadow-sm h-100">
+                            <img src="/assets/images/rose.jpg" class="card-img-top" style="height:200px; object-fit:cover;" alt="Rose">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Rose</h3>
+                                    <p class="text-success fw-bold">$35.00</p>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mt-2">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2: Snake Plant -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card plant-card shadow-sm h-100">
+                            <img src="/assets/images/snake.png" class="card-img-top" style="height:200px; object-fit:cover;" alt="Snake Plant">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Snake Plant</h3>
+                                    <p class="text-success fw-bold">$24.00</p>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mt-2">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3: Hibiscus -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card plant-card shadow-sm h-100">
+                            <img src="/assets/images/hibiscus.jpg" class="card-img-top" style="height:200px; object-fit:cover;" alt="Hibiscus">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Hibiscus</h3>
+                                    <p class="text-success fw-bold">$28.00</p>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mt-2">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4: Aloe Vera -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card plant-card shadow-sm h-100">
+                            <img src="/assets/images/aloevera.png" class="card-img-top" style="height:200px; object-fit:cover;" alt="Aloe Vera">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Aloe Vera</h3>
+                                    <p class="text-success fw-bold">$22.00</p>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mt-2">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: Zebra Cactus -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card plant-card shadow-sm h-100">
+                            <img src="/assets/images/cactus.png" class="card-img-top" style="height:200px; object-fit:cover;" alt="Zebra Cactus">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Zebra Cactus</h3>
+                                    <p class="text-success fw-bold">$16.00</p>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mt-2">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-6 col-lg-4">
+                        <div class="card plant-card shadow-sm h-100">
+                            <img src="/assets/images/jasmine.jpg" class="card-img-top" style="height:200px; object-fit:cover;" alt="Zebra Cactus">
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <h3 class="h6 fw-bold">Jasmine Flower</h3>
+                                    <p class="text-success fw-bold">$16.00</p>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mt-2">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 4. EXPANDED MODERN FOOTER -->
+    <footer class="bg-dark text-white-50 py-5 mt-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-start align-items-start">
+                
+                <!-- Column 1: Brand & About -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">
+                        Cultivating joy, green spaces, and premium acclimatized indoor plants since 2018. We bridge the gap between greenhouse-grade care and your modern living spaces.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Navigation Links -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Explore</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home Base</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">Our Story</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none">Browse Plants</a></li>
+                        <li><a href="care.html" class="text-white-50 text-decoration-none">Botanist Guides</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Customer Care Services -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Nursery Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Help Desk & Contact</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Shipping Rates</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">30-Day Guarantee</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Location & Embedded Map -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Greenhouse</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane, Eco District</p>
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm border border-secondary" style="max-width: 280px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" 
+                            style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary my-4">
+            
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-2 mb-sm-0">&copy; 2026 Sprout & Co. Nursery. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+  
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Theme Toggle Engine Script -->
+ <script src="/assets/js/main.js"></script>
+</body>
+</html>

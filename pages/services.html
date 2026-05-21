@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprout & Co. | Bespoke Plant Experiences</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">  
+    <link rel="icon" type="image/png" href="images/logo.png">  
+    <style>
+        /* ==========================================================================
+           1. CORE THEME SYSTEM VARIABLE SETS
+           ========================================================================== */
+        :root, [data-bs-theme="light"] {
+            --primary-green: #1c4532;
+            --accent-sage: #a3b899;
+            --dark-charcoal: #212529;
+            --light-cream: #faf9f5;
+            --card-bg: #ffffff;
+            --border-color: rgba(0,0,0,0.08);
+            --muted-text: #5c636a;
+            --hero-bg: #ebf2ed;
+        }
+
+        [data-bs-theme="dark"] {
+            --primary-green: #52b788;
+            --dark-charcoal: #f8f9fa;
+            --light-cream: #0f1411;
+            --card-bg: #171d1a;
+            --border-color: rgba(255,255,255,0.08);
+            --muted-text: #adb5bd;
+            --hero-bg: #141c18;
+        }
+
+        /* Smooth Transition Effects for Dark/Light structural shifts */
+        body, nav, footer, .service-card, .theme-switch-btn, .split-hero-text {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-cream); 
+            color: var(--dark-charcoal); 
+        }
+
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .navbar-brand { font-weight: 800; color: var(--primary-green) !important; letter-spacing: -0.03em; }
+        .text-success { color: var(--primary-green) !important; }
+        .text-muted { color: var(--muted-text) !important; }
+
+        /* Custom Dynamic Switch Styling */
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--primary-green);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+        }
+
+        .theme-switch-btn:hover {
+            background-color: rgba(25, 135, 84, 0.2);
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Theme state indicator logic */
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        /* Split Hero Custom Styles */
+        .split-hero-container {
+            background-color: var(--hero-bg);
+            overflow: hidden;
+        }
+        
+        .split-hero-text {
+            padding: 4rem 2rem;
+        }
+        
+        @media (min-width: 992px) {
+            .split-hero-text {
+                padding: 6rem 4rem;
+            }
+        }
+
+        .split-hero-img-col {
+            min-height: 350px;
+        }
+
+        .split-hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-success-custom {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            border: none;
+        }
+        .btn-success-custom:hover {
+            opacity: 0.9;
+            color: #ffffff;
+        }
+
+        /* Service Cards styling */
+        .service-card { 
+            background-color: var(--card-bg) !important; 
+            border: 1px solid var(--border-color) !important; 
+            border-radius: 16px;
+        }
+
+        /* Footer Utilities */
+        .hover-white:hover {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+                
+                 <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+            </div>
+        </div>
+    </nav>
+    <header class="split-hero-container border-bottom">
+        <div class="container-fluid p-0">
+            <div class="row g-0 align-items-stretch">
+                <div class="col-lg-4 d-flex align-items-center">
+                    <div class="split-hero-text">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="p-1 px-2 rounded bg-success bg-opacity-10 text-success small fw-bold text-uppercase tracking-wider">New For 2026</span>
+                            <span class="text-muted small">• Architectural Curations</span>
+                        </div>
+                        <h1 class="display-3 fw-bold mb-3 font-serif tracking-tight text-gradient">Spaces Designed To Breathe.</h1>
+                        <p class="lead text-muted mb-4">We architecture tailored living biomes that realign indoor air baselines, lower neural stress signals, and dramatically transform minimalist structural properties into green sanctuaries.</p>
+                        
+                        <div class="p-3 bg-body rounded-4 border shadow-sm mb-4 d-inline-flex align-items-center gap-3">
+                            <span class="fs-3">🌳</span>
+                            <div>
+                                <h6 class="fw-bold mb-0">Custom installations ready in under 14 days.</h6>
+                                <p class="small text-muted mb-0">Consultations include a complete structural light mapping assessment.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#experiences-grid" class="btn btn-info btn-lg px-4 fs-6 fw-bold rounded-3 shadow-sm">Explore Dynamic Offerings</a>
+                            <a href="contact.html" class="btn btn-info btn-lg px-4 fs-6 fw-bold rounded-3">Book Architecture Assessment</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 split-hero-img-col position">
+                    <img src="/assets/images/hero2.png" class="split-hero-img" alt="Luxury minimal loft filled with sprawling fiddle leaf figs and monstera architecture">
+                </div>
+                <div class="col-lg-4 split-hero-img-col position">
+                    <img src="/assets/images/hero.png" class="split-hero-img" alt="Luxury minimal loft filled with sprawling fiddle leaf figs and monstera architecture">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="experiences-grid" class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-5 mb-2">Exclusive Botanical Programs</h2>
+            <p class="text-muted lead">Tailored experiences for dedicated enthusiasts, corporate masterminds, and luxury environments.</p>
+        </div>
+
+      <div class="row g-4">
+            <!-- Service 1 -->
+            <div class="col-md-4">
+                <div class="card service-card h-100 shadow-sm p-4">
+                    <div class="fs-1 mb-3">🏡</div>
+                    <h3 class="h5 fw-bold">Interior Plant Styling</h3>
+                    <p class="text-muted small mb-4">We analyze your light level variants and map out custom layout designs that elevate your indoor spaces.</p>
+                    <a href="services-details.html" class="btn btn-outline-success btn-sm mt-auto w-100">View Details</a>
+                </div>
+            </div>
+            <!-- Service 2 -->
+            <div class="col-md-4">
+                <div class="card service-card h-100 shadow-sm p-4">
+                    <div class="fs-1 mb-3">🏥</div>
+                    <h3 class="h5 fw-bold">Plant Doctor Consultation</h3>
+                    <p class="text-muted small mb-4">Struggling with leaf yellowing or pests? Our master botanists diagnose issues on-site or via direct video feeds.</p>
+                    <a href="services-details2.html" class="btn btn-outline-success btn-sm mt-auto w-100">View Details</a>
+                </div>
+            </div>
+            <!-- Service 3 -->
+            <div class="col-md-4">
+                <div class="card service-card h-100 shadow-sm p-4">
+                    <div class="fs-1 mb-3">🏢</div>
+                    <h3 class="h5 fw-bold">Corporate Maintenance</h3>
+                    <p class="text-muted small mb-4">Recurring weekly routine watering schedules, detailed soil conditioning, and leaf dusting for offices.</p>
+                    <a href="services-details3.html" class="btn btn-outline-success btn-sm mt-auto w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 pt-4 g-4 align-items-center">
+            <div class="col-lg-6">
+                <h3 class="fw-bold display-6 mb-3">The Sprout & Co. Ecosystem Standard</h3>
+                <p class="text-muted">Unlike standard wholesale nurseries, we track the life cycle of every leaf. Our services operate on strict ecological integrity metrics, ensuring no wild-poaching, 100% peat-free custom potting soils, and localized supply chain reliance.</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-6">
+                        <h4 class="h6 fw-bold text-success mb-1">🌿 100% Peat-Free</h4>
+                        <p class="small text-muted mb-0">Protecting native wetlands through sustainable coconut coir bases.</p>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="h6 fw-bold text-success mb-1">🧬 Traceable Heritage</h4>
+                        <p class="small text-muted mb-0">Every collector plant variant includes certified greenhouse propagation history.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-4 rounded-4 border bg-body-tertiary">
+                    <h4 class="h5 fw-bold mb-3">Upcoming Masterclass Schedule</h4>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                        <li class="pb-3 border-bottom d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-0">Tropical Aroid Care & Leaf Scaling</h6>
+                                <span class="small text-muted">June 14 | Greenhouse Alpha</span>
+                            </div>
+                            <span class="badge bg-danger">Sold Out</span>
+                        </li>
+                        <li class="pb-3 border-bottom d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-0">Soil Biome Chemistry Masterclass</h6>
+                                <span class="small text-muted">July 02 | Virtual Stream Available</span>
+                            </div>
+                            <span class="badge bg-success">8 Spots Left</span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-0">Advanced Terrarium Architecture</h6>
+                                <span class="small text-muted">August 19 | Eco District Studio</span>
+                            </div>
+                            <span class="badge bg-success">Open</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white-50 py-5 mt-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-start align-items-start">
+                
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">
+                        Cultivating joy, green spaces, and premium acclimatized indoor plants since 2018. We bridge the gap between greenhouse-grade care and your modern living spaces.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">🌐</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📸</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">👥</a>
+                        <a href="#" class="text-white-50 text-decoration-none hover-white">📌</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Explore</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-white">Home Base</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none hover-white">Our Story</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none hover-white">Browse Plants</a></li>
+                        <li><a href="care.html" class="text-white-50 text-decoration-none hover-white">Botanist Guides</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Nursery Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none hover-white">Help Desk & Contact</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Shipping & Delivery Rates</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">30-Day Plant Guarantee</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none hover-white">Nursery FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Greenhouse</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane, Eco District</p>
+                    <p class="small text-white-50 mb-3">
+                        <span class="text-white">Mon - Sat:</span> 9:00 AM - 6:00 PM<br>
+                        <span class="text-white">Sunday:</span> 11:00 AM - 4:00 PM
+                    </p>
+                    
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm border border-secondary" style="max-width: 280px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary my-4">
+            
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-2 mb-sm-0">© 2026 Sprout & Co. Nursery. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none hover-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="/assets/js/main.js"> </script>
+</body>
+</html>

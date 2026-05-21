@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprout & Co. | Admin Intelligence Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Montserrat (Headings) & Inter (Data & UI elements) -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
+   
+    <style>
+        /* ==========================================================================
+           1. CORE THEME SYSTEM VARIABLE SETS
+           ========================================================================== */
+        :root, [data-bs-theme="light"] {
+            --primary-green: #1e4631;      
+            --accent-sage: #7ab57a;        
+            --dark-charcoal: #1a1f1c;
+            --light-cream: #f4f6f5;        
+            --card-bg: #ffffff;
+            --section-accent-bg: #eaeded; 
+            --muted-text: #606c65;
+            --table-border: #e2e8e5;
+        }
+
+        [data-bs-theme="dark"] {
+            --primary-green: #52b788;      
+            --accent-sage: #74c69d;
+            --dark-charcoal: #f0f4f2;
+            --light-cream: #0b0f0d;    
+            --card-bg: #131a16;        
+            --section-accent-bg: #1b2420; 
+            --muted-text: #8e9c94;     
+            --table-border: #222e27;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL STRUCTURES & TYPOGRAPHY
+           ========================================================================== */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--light-cream); 
+            color: var(--dark-charcoal); 
+            letter-spacing: -0.01em;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading { 
+            font-family: 'Montserrat', sans-serif; 
+            letter-spacing: -0.02em;
+        }
+
+        body, nav, footer, .card, .table, th, td, input, button, select, .nav-link {
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .navbar-brand { 
+            font-weight: 800; 
+            letter-spacing: -0.03em;
+            color: var(--primary-green) !important; 
+        }
+        
+        nav.bg-body { background-color: var(--card-bg) !important; }
+        .text-muted { color: var(--muted-text) !important; }
+        .text-success { color: var(--primary-green) !important; }
+        
+        .btn-success { 
+            background-color: var(--primary-green); 
+            border-color: var(--primary-green); 
+            font-weight: 600;
+        }
+        .btn-success:hover { 
+            background-color: var(--accent-sage); 
+            border-color: var(--accent-sage); 
+            color: #121814 !important;
+        }
+
+        .theme-switch-btn {
+            background-color: rgba(25, 135, 84, 0.1);
+            border: 2px solid var(--primary-green);
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            position: relative;
+            width: 70px;
+            height: 36px;
+        }
+
+        .theme-switch-thumb {
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        [data-bs-theme="dark"] .theme-switch-thumb {
+            transform: translateX(34px);
+        }
+
+        .dashboard-card {
+            background-color: var(--card-bg) !important;
+            border: 1px solid var(--table-border) !important;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--light-cream);
+            border: 1px solid var(--table-border);
+            color: var(--dark-charcoal);
+            font-weight: 500;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--card-bg);
+            border-color: var(--primary-green);
+            color: var(--dark-charcoal);
+            box-shadow: 0 0 0 0.25rem rgba(82, 183, 136, 0.15);
+        }
+
+        /* Table Design & Navigation Customizations */
+        .table {
+            color: var(--dark-charcoal) !important;
+            border-color: var(--table-border) !important;
+            font-size: 0.9rem;
+        }
+        .table th {
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: var(--muted-text);
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid var(--table-border);
+        }
+        .nav-tabs .nav-link {
+            color: var(--muted-text);
+            font-weight: 600;
+            border: none;
+            padding: 0.75rem 1.25rem;
+        }
+        .nav-tabs .nav-link.active {
+            color: var(--primary-green) !important;
+            background: transparent;
+            border-bottom: 3px solid var(--primary-green);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODERN PREMIUM NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand font-serif fw-bold text-success fs-3" href="index.html">🌱 Sprout & Co.</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-3 align-items-center my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-success" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="shop.html">Our Plants</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="care.html">Care Guides</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold text-success" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 justify-content-center">
+
+    <button id="themeToggle"
+        class="theme-switch-btn"
+        aria-label="Toggle Dark/Light Mode">
+
+        <span class="small opacity-50">☀️</span>
+
+        <span class="small opacity-50">🌙</span>
+
+        <span class="theme-switch-thumb"
+            id="themeIcon">
+            ☀️
+        </span>
+
+    </button>
+    
+
+ <button id="rtlToggle"
+        class="btn btn-outline-success rounded-pill px-3 fw-semibold">
+
+        RTL
+
+    </button>
+
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CORE OPERATION ENVIRONMENT -->
+    <div class="container py-5">
+        <div class="row">
+            <main class="col-12">
+                <header class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom">
+                    <div>
+                        <span class="text-uppercase text-muted tracking-widest fw-bold small d-block mb-1">System Operation Node</span>
+                        <h1 class="display-5 font-heading fw-extrabold mb-1">Global Workspace Architecture</h1>
+                        <p class="text-muted small mb-0">Unified state configuration managing core catalog pipelines, recurring client deliveries, and climate care loops.</p>
+                    </div>
+                </header>
+
+                <!-- DYNAMIC PROTOCOL INPUT INTERFACE -->
+                <section class="card dashboard-card p-4 mb-5 shadow-sm rounded-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 id="formPanelTitle" class="h6 text-uppercase tracking-wider fw-bold mb-0 text-muted">Register New Batches / Variations</h3>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle text-uppercase tracking-wider small fw-bold" type="button" id="formTypeDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Action Mode
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="formTypeDropdown">
+                                <li><a class="dropdown-item active" href="#" id="mode-inventory">Stock Inventory Entry</a></li>
+                                <li><a class="dropdown-item" href="#" id="mode-delivery">Setup Delivery Schedule</a></li>
+                                <li><a class="dropdown-item" href="#" id="mode-care">Issue Care Reminder Log</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Context Form Handler -->
+                    <form id="dynamicControlForm" class="row g-3">
+                        <!-- Dynamic Elements Injected Contextually via Javascript -->
+                        <div id="dynamicFormFields" class="row g-3 col-md-10 m-0 p-0">
+                            <!-- Default Inventory layout -->
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" id="formSubmitBtn" class="btn btn-success btn-lg fs-6 w-100 text-uppercase tracking-wide rounded-3">Push Entry</button>
+                        </div>
+                    </form>
+                </section>
+
+                <div class="row g-4 mb-5">
+                    <!-- SYSTEM MASTER WORKSPACE TABS -->
+                    <div class="col-xl-8">
+                        <div class="card dashboard-card shadow-sm p-4 h-100 rounded-4">
+                            
+                            <!-- Tab Headers Navigation Layout -->
+                            <ul class="nav nav-tabs mb-4 gap-2" id="workspaceTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="inventory-tab" data-bs-toggle="tab" data-bs-target="#panel-inventory" type="button" role="tab">📦 Core Inventory</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="deliveries-tab" data-bs-toggle="tab" data-bs-target="#panel-deliveries" type="button" role="tab">🚚 Recurring Deliveries</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="care-tab" data-bs-toggle="tab" data-bs-target="#panel-care" type="button" role="tab">💧 Care Checklists</button>
+                                </li>
+                            </ul>
+
+                            <!-- Tab Views Content Framework -->
+                            <div class="tab-content" id="workspaceTabsContent">
+                                <!-- PANELS 1: STORAGE ENTRY CATALOG -->
+                                <div class="tab-pane fade show active" id="panel-inventory" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="pb-3">Botanical Description</th>
+                                                    <th scope="col" class="pb-3">Available Volume</th>
+                                                    <th scope="col" class="pb-3">Unit Costing</th>
+                                                    <th scope="col" class="pb-3 text-end">Database Mutators</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-inventory-table"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- PANELS 2: RECURRING CLIENT SUBSCRIPTION LINES -->
+                                <div class="tab-pane fade" id="panel-deliveries" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="pb-3">Subscriber Node</th>
+                                                    <th scope="col" class="pb-3">Plant Selection</th>
+                                                    <th scope="col" class="pb-3">Cadence Interval</th>
+                                                    <th scope="col" class="pb-3 text-end">Status Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-deliveries-table"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- PANELS 3: SEASONAL CLIMATE CARE ALERTS -->
+                                <div class="tab-pane fade" id="panel-care" role="tabpanel">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="pb-3">Target Cultivar Group</th>
+                                                    <th scope="col" class="pb-3">Action Required</th>
+                                                    <th scope="col" class="pb-3">Urgency Rating</th>
+                                                    <th scope="col" class="pb-3 text-end">Dispatch Alerts</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-care-table"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- INBOUND WORKSPACE LOGS PIPELINES -->
+                    <div class="col-xl-4">
+                        <div class="card dashboard-card shadow-sm p-4 h-100 rounded-4">
+                            <h3 class="h6 text-uppercase tracking-wider fw-bold mb-4 text-muted">Pending Support Tickets & Care Alerts</h3>
+                            <div class="list-group list-group-flush gap-3" id="admin-messages-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UTILITY TOOLS SECTION -->
+                <div class="row g-4">
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="card dashboard-card p-4 shadow-sm h-100 rounded-4">
+                            <h4 class="fw-bold mb-2 h5">📅 Landscaping Consultation Scheduler</h4>
+                            <p class="text-muted small mb-3">Schedule on-site landscape architecture evaluations with our design team.</p>
+                            <form id="schedulerForm">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted mb-1">Select Service Tier</label>
+                                    <select id="serviceTier" class="form-select py-2 rounded-3">
+                                        <option selected>Residential Backyard Blueprinting</option>
+                                        <option>Hardscape Retaining Wall Evaluation</option>
+                                        <option>Irrigation & Automated Drainage Scan</option>
+                                    </select>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-bold text-muted mb-1">Target Date</label>
+                                        <input type="date" id="targetDate" class="form-control py-2 rounded-3" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-bold text-muted mb-1">Target Window</label>
+                                        <select id="targetWindow" class="form-select py-2 rounded-3">
+                                            <option>Morning (9 AM - 12 PM)</option>
+                                            <option>Afternoon (1 PM - 4 PM)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100 py-2 fw-semibold text-uppercase tracking-wide rounded-3">Confirm Architecture Evaluation Slot</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 d-none" id="resultTableCard">
+                        <div class="card dashboard-card p-4 shadow-sm h-100 rounded-4">
+                            <h4 class="fw-bold mb-3 h5">📊 Scheduled Appointments</h4>
+                            <div class="table-responsive">
+                                <table class="table table-striped align-middle small">
+                                    <thead>
+                                        <tr>
+                                            <th>Service</th>
+                                            <th>Date</th>
+                                            <th>Window</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- INTERNAL CONSOLE FOOTER -->
+    <footer class="bg-dark text-white-50 py-5 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 text-start align-items-start">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">🌱 Sprout & Co.</h5>
+                    <p class="small text-white-50 lh-lg">Cultivating joy, premium acclimatized indoor plants since 2018. Bridging data tracking solutions with nursery logistics layout infrastructure.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Explore</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home Base</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">Our Story</a></li>
+                        <li><a href="shop.html" class="text-white-50 text-decoration-none">Browse Plants</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">Nursery Support</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Help Desk</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">30-Day Guarantee</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold text-uppercase tracking-wider small mb-3">The Greenhouse</h6>
+                    <p class="small text-white-50 mb-2">📍 1042 Greenhouse Lane</p>
+                    <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm border border-secondary" style="max-width: 280px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.617540232145!2d-73.98731968459392!3d40.74844047932822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1672531190000!5m2!1sen!2sus" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+                <p class="mb-0">&copy; 2026 Sprout & Co. Nursery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- MASTER LOGISTICS DATA ENGINE -->
+   <script src="/assets/js/main.js"></script>
+</body>
+</html>
